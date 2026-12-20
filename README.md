@@ -1,74 +1,212 @@
-# Skill Shelf
+# Skill Shelf – Live Course Finder
 
-A responsive course finder for 250 sample courses. Search by words, select multiple categories, filter by level, choose a sort order and browse paginated results. Search and filter settings are kept in the URL so a link or page refresh restores the same view.
+Skill Shelf is a responsive full-stack course discovery application that allows users to explore 250 sample courses across six categories. Users can search for courses, apply multiple filters, sort results, and browse paginated course listings.
 
-**Live app:** Not deployed yet — add the Render URL after deployment.
+The application also synchronizes search and filter settings with the URL, allowing users to share or revisit the same course list.
 
-**Built for:** Workora Full Stack Development, Task 7 (Live Query Filter System)
+## Live Demo
+
+**Live Application:** https://skill-shelf-4vph.onrender.com
+
+**GitHub Repository:** https://github.com/Bhoobika/skill-shelf
+
+## Application Preview
+
+![Skill Shelf Application Screenshot](screenshots/skill-shelf.png)
 
 ## Features
 
-- Search course titles, summaries, teachers, categories and tags. Every search word must match.
-- Debounced search (300 ms) to avoid sending a request for every keystroke.
-- Multiple category checkboxes with counts that respond to the search and level filters.
-- Beginner, Intermediate and Advanced level filters.
-- Four sort orders: best match, highest rated, newest and shortest.
-- 12 results per page, with numbered pagination and stable ordering.
-- Cancels outdated fetch requests with `AbortController` so older responses cannot replace newer results.
-- Loading skeletons, loading indicator, empty state and error/retry state.
-- Responsive course cards and highlighted search matches.
-- URL query parameters preserve search, filters, sort order and current page.
+- **Live Search:** Search course titles, summaries, instructors, and tags.
+- **Debounced Search:** Uses a 300 ms delay to reduce unnecessary API requests.
+- **Multiple Category Filtering:** Select one or more categories simultaneously.
+- **Level Filtering:** Filter courses by Beginner, Intermediate, or Advanced level.
+- **Sorting:** Sort courses by best match, highest rated, newest, or shortest duration.
+- **Pagination:** Browse 12 courses per page with numbered navigation.
+- **URL Synchronization:** Search terms, filters, sorting, and page settings are preserved in the URL.
+- **Request Cancellation:** Uses AbortController to prevent outdated responses from replacing newer results.
+- **Loading and Error States:** Includes loading indicators, skeletons, empty states, and retry handling.
+- **Responsive Design:** Adapts to different screen sizes.
 
-## Run locally
+## Technologies Used
 
-1. Install Node.js 22 or newer.
-2. Open this project folder in a terminal.
-3. Run `npm install`.
-4. Run `npm run dev`.
-5. Open [http://localhost:3000](http://localhost:3000).
+- HTML5
+- CSS3
+- JavaScript (ES Modules)
+- Node.js
+- Express.js
+- JSON
+- Git and GitHub
+- Render
 
-## Tests
+## Project Structure
 
-- `npm test` runs the helper unit tests using Node's built-in test runner.
-- `npm run check` checks the API at `http://localhost:3000` (start the server first).
-- `node check-api.mjs https://YOUR-RENDER-APP.onrender.com` checks the deployed API.
-- `npm run slow` starts the server with delayed API responses to help test loading and request cancellation.
+```text
+skill-shelf/
+│
+├── data/
+│   └── courses.seed.json
+│
+├── public/
+│   ├── app.js
+│   ├── helpers.mjs
+│   ├── index.html
+│   └── style.css
+│
+├── screenshots/
+│   └── skill-shelf.png
+│
+├── test/
+│   └── helpers.test.mjs
+│
+├── .gitignore
+├── check-api.mjs
+├── package.json
+├── package-lock.json
+├── README.md
+├── requests.http
+└── server.js
+```
 
-## API
+## Installation and Setup
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/categories` | Returns all categories and their course counts. |
-| GET | `/api/courses` | Returns a filtered, sorted page of courses and category counts. |
+### Prerequisites
 
-`GET /api/courses` accepts these query parameters:
+- Node.js 22 or newer
+- npm
+- Git
 
-| Parameter | Allowed values / default |
+### Steps
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/Bhoobika/skill-shelf.git
+```
+
+**2. Navigate to the project directory**
+
+```bash
+cd skill-shelf
+```
+
+**3. Install dependencies**
+
+```bash
+npm install
+```
+
+**4. Start the development server**
+
+```bash
+npm run dev
+```
+
+**5. Open the application**
+
+Visit:
+
+http://localhost:3000
+
+## API Documentation
+
+### 1. Get Categories
+
+**Endpoint:**
+
+```http
+GET /api/categories
+```
+
+Returns all available course categories and their course counts.
+
+### 2. Get Courses
+
+**Endpoint:**
+
+```http
+GET /api/courses
+```
+
+Returns a filtered, sorted, and paginated list of courses.
+
+### Supported Query Parameters
+
+| Parameter | Description |
 |---|---|
-| `search` | Optional text, maximum 100 characters. |
-| `category` | Optional comma-separated category names (AI, Analytics, Cloud, Design, Development, Security). |
-| `level` | Optional: `Beginner`, `Intermediate` or `Advanced`. |
-| `sort` | `relevance` (default), `rating`, `newest` or `shortest`. |
-| `page` | Positive whole number; default `1`. |
-| `limit` | Whole number from `1` to `48`; default `12`. |
+| `search` | Search course titles, summaries, instructors, or tags |
+| `category` | Filter by one or more comma-separated categories |
+| `level` | Beginner, Intermediate, or Advanced |
+| `sort` | relevance, rating, newest, or shortest |
+| `page` | Page number; default is 1 |
+| `limit` | Results per page; default is 12, maximum is 48 |
 
-A successful courses response contains `items`, `page`, `limit`, `total`, `totalPages` and `counts`. Invalid query parameters return HTTP 400 with a JSON `error` message. Unknown API routes return HTTP 404 with a JSON error.
+**Example Request:**
 
-## Project structure
+```http
+GET /api/courses?search=python&category=AI,Development&level=Beginner&page=1&limit=12
+```
 
-- `server.js` — Express API, query validation, filtering, sorting and pagination.
-- `data/courses.seed.json` — 250 fictional sample courses.
-- `public/index.html` — page structure.
-- `public/style.css` — responsive styling.
-- `public/app.js` — browser state, URL synchronization, API requests and rendering.
-- `public/helpers.mjs` — debounce and pagination helper functions.
-- `test/helpers.test.mjs` — unit tests for the helper functions.
-- `check-api.mjs` — API acceptance checker.
+A successful response contains:
 
-## What I learned
+- `items`
+- `page`
+- `limit`
+- `total`
+- `totalPages`
+- `counts`
 
-I learned how to validate URL query parameters in an Express API and combine search, multi-category filters, sorting and pagination on the server. I also practised debouncing user input and cancelling outdated fetch requests so the interface stays responsive and displays the latest results.
+Invalid query parameters return HTTP 400 with a JSON error message. Unknown API routes return HTTP 404 with a JSON error.
 
-## Screenshot
+## Testing
 
-Add a screenshot of the running application as `screenshot.png` before final submission.
+Run the helper unit tests:
+
+```bash
+npm test
+```
+
+Run the API acceptance checks while the server is running:
+
+```bash
+node check-api.mjs
+```
+
+Check the deployed API:
+
+```bash
+node check-api.mjs https://skill-shelf-4vph.onrender.com
+```
+
+For testing delayed API responses:
+
+```bash
+npm run slow
+```
+
+**Development Test Results:** 17 out of 17 API acceptance checks passed.
+
+## Key Learning Outcomes
+
+Through this project, I gained practical experience in:
+
+- Developing REST APIs using Node.js and Express.js.
+- Implementing search, filtering, sorting, and pagination.
+- Validating query parameters and handling API errors.
+- Working with asynchronous JavaScript and fetch requests.
+- Synchronizing frontend state with URL parameters.
+- Using debounce and AbortController for efficient search.
+- Creating responsive user interfaces.
+- Testing API endpoints and application functionality.
+- Deploying a full-stack application using Render.
+
+## Author
+
+**Bhoobika B G**
+
+B.E. Computer Science and Engineering (AI & ML)
+
+**GitHub:** https://github.com/Bhoobika
+
+---
+
+*Skill Shelf – Discover courses, explore skills, and keep learning.*
